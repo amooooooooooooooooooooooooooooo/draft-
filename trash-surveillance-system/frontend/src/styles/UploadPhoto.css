@@ -1,0 +1,66 @@
+.upload-photo-page {
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.upload-photo-page h1 {
+  margin-bottom: 16px;
+  font-size: 1.9rem;
+}
+
+.upload-photo-page p {
+  margin-bottom: 20px;
+  line-height: 1.5;
+  color: #555;
+}
+
+.upload-form {
+  display: grid;
+  gap: 16px;
+}
+
+.upload-form label {
+  font-weight: 600;
+  color: #333;
+}
+
+.upload-form input[type='file'],
+.upload-form input[type='datetime-local'] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ccd0d5;
+  border-radius: 8px;
+}
+
+.upload-form button {
+  width: fit-content;
+  padding: 12px 24px;
+  background: #2b7cff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.upload-form button:hover {
+  background: #245ecc;
+}
+
+.upload-form button:disabled {
+  background: #7da4ff;
+  cursor: not-allowed;
+}
+
+.upload-message {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: #eaf4ff;
+  color: #084298;
+  border: 1px solid #cfe2ff;
+  border-radius: 8px;
+}

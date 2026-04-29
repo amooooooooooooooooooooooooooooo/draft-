@@ -13,11 +13,13 @@ const PhotoBrowser = () => {
   const [showFlagModal, setShowFlagModal] = useState(false);
   const [offset, setOffset] = useState(0);
   const [limit] = useState(20);
+  const [flaggedPhotoIds, setFlaggedPhotoIds] = useState(new Set());
 
   const { user } = useContext(AuthContext);
 
   useEffect(() => {
     fetchPhotos();
+    fetchFlags();
   }, [selectedDate, offset]);
 
   const fetchPhotos = async () => {
@@ -42,7 +44,29 @@ const PhotoBrowser = () => {
     }
   };
 
+  const fetchFlags = async () => {
+    try {
+      const startDate = new Date(selectedDate);
+      const endDate = new Date(selectedDate);
+      endDate.setDate(endDate.getDate() + 1);
+
+      const response = await flagService.getByDateRange(
+        startDate.toISOString(),
+        endDate.toISOString()
+      );
+
+      const flaggedIds = new Set(response.data.flags.map(f => f.photo_id));
+      setFlaggedPhotoIds(flaggedIds);
+    } catch (error) {
+      console.error('Error fetching flags:', error);
+    }
+  };
+
   const handleFlagPhoto = (photo) => {
+    if (flaggedPhotoIds.has(photo.id)) {
+      alert('This photo has already been flagged.');
+      return;
+    }
     setSelectedPhoto(photo);
     setShowFlagModal(true);
   };
@@ -60,6 +84,7 @@ const PhotoBrowser = () => {
       setFlagNotes('');
       setSelectedPhoto(null);
       alert('Photo flagged successfully');
+      fetchFlags(); // Refresh flagged status
     } catch (error) {
       console.error('Error flagging photo:', error);
       alert('Failed to flag photo');
@@ -91,23 +116,29 @@ const PhotoBrowser = () => {
         <p>No photos found for this date</p>
       ) : (
         <div className="photo-grid">
-          {photos.map((photo) => (
-            <div key={photo.id} className="photo-card">
-              <img
-                src={photo.image_url}
-                alt="trash"
-                onClick={() => handleFlagPhoto(photo)}
-              />
-              <div className="photo-info">
-                <p>
-                  {new Date(photo.photo_date).toLocaleString()}
-                </p>
-                <button onClick={() => handleFlagPhoto(photo)}>
-                  Flag as Problem
-                </button>
+          {photos.map((photo) => {
+            const isFlagged = flaggedPhotoIds.has(photo.id);
+            return (
+              <div key={photo.id} className={`photo-card ${isFlagged ? 'flagged' : ''}`}>
+                <img
+                  src={photo.image_url}
+                  alt="trash"
+                  onClick={() => handleFlagPhoto(photo)}
+                />
+                <div className="photo-info">
+                  <p>
+                    {new Date(photo.photo_date).toLocaleString()}
+                  </p>
+                  <button 
+                    onClick={() => handleFlagPhoto(photo)}
+                    disabled={isFlagged}
+                  >
+                    {isFlagged ? 'Already Flagged' : 'Flag as Problem'}
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import PhotoBrowser from './pages/PhotoBrowser';
 import MyFlags from './pages/MyFlags';
 import Dashboard from './pages/Dashboard';
+import UploadPhoto from './pages/UploadPhoto';
 import './App.css';
 
 const AppRoutes = () => {
@@ -23,6 +24,15 @@ const AppRoutes = () => {
           element={
             <ProtectedRoute>
               <PhotoBrowser />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/upload"
+          element={
+            <ProtectedRoute>
+              <UploadPhoto />
             </ProtectedRoute>
           }
         />

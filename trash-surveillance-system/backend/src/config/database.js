@@ -17,6 +17,8 @@ const db = new sqlite3.Database(dbFile, (error) => {
   console.log('SQLite database opened at', dbFile);
 });
 
+const originalClose = db.close.bind(db);
+
 const query = (sql, params = []) => {
   return new Promise((resolve, reject) => {
     const normalized = sql.trim().split(' ')[0].toUpperCase();
@@ -48,7 +50,7 @@ db.get = get;
 
 db.close = () => {
   return new Promise((resolve, reject) => {
-    db.close((err) => {
+    originalClose((err) => {
       if (err) return reject(err);
       resolve();
     });

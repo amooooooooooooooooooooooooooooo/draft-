@@ -15,7 +15,8 @@ const photoController = {
         return res.status(400).json({ error: 'Photo date is required' });
       }
 
-      const imageUrl = `/uploads/${req.file.filename}`;
+      const baseUrl = process.env.BASE_URL || `http://localhost:${process.env.PORT || 5000}`;
+      const imageUrl = `${baseUrl}/uploads/${req.file.filename}`;
       const photo = await Photo.create(imageUrl, new Date(photoDate), req.file.filename);
 
       res.status(201).json(photo);

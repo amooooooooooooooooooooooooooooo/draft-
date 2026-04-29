@@ -18,6 +18,7 @@ const Navbar = () => {
       
       <div className="nav-links">
         <Link to="/home">Photos</Link>
+        <Link to="/upload">Upload</Link>
         <Link to="/my-flags">My Flags</Link>
         {isManager && <Link to="/dashboard">Analytics</Link>}
         

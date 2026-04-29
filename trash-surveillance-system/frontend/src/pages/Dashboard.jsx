@@ -102,6 +102,9 @@ const Dashboard = () => {
           <option value={30}>Last 30 Days</option>
           <option value={90}>Last 90 Days</option>
         </select>
+        <button onClick={fetchDashboardData} disabled={loading}>
+          {loading ? 'Refreshing...' : 'Refresh Data'}
+        </button>
         <button onClick={handleExport}>Export Report</button>
       </div>
 

@@ -1,5 +1,6 @@
 const Flag = require('../models/Flag');
 const Photo = require('../models/Photo');
+const pool = require('../config/database');
 
 const analyticsController = {
   // Get summary statistics
@@ -12,7 +13,12 @@ const analyticsController = {
       tomorrow.setDate(tomorrow.getDate() + 1);
 
       const todayPhotosCount = await Photo.getCountByDate(today, tomorrow);
-      const todayFlagsCount = await Flag.getCountByDateRange(today, tomorrow);
+      // Count flags based on photo_date, not flag_date
+      const flagResult = await pool.query(
+        'SELECT COUNT(*) as count FROM flags JOIN photos ON flags.photo_id = photos.id WHERE photos.photo_date >= ? AND photos.photo_date < ?',
+        [today, tomorrow]
+      );
+      const todayFlagsCount = parseInt(flagResult.rows[0].count, 10);
       const todayFlagRate = todayPhotosCount > 0 
         ? ((todayFlagsCount / todayPhotosCount) * 100).toFixed(2)
         : 0;

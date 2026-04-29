@@ -50,6 +50,11 @@
   cursor: pointer;
 }
 
+.photo-card.flagged {
+  border-color: #dc3545;
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.2);
+}
+
 .photo-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
@@ -84,8 +89,13 @@
   font-weight: 600;
 }
 
-.photo-info button:hover {
+.photo-info button:hover:not(:disabled) {
   background: #764ba2;
+}
+
+.photo-info button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
 }
 
 /* Modal Styles */
