@@ -1,0 +1,55 @@
+/* Navigation Styles */
+nav {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 15px 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+nav.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav .nav-brand {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+nav .nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+nav .nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+
+nav .nav-links a:hover {
+  opacity: 0.8;
+}
+
+nav .logout-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid white;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+nav .logout-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+nav .user-info {
+  color: white;
+  font-size: 14px;
+}
